@@ -19,6 +19,8 @@ concurrency:
 jobs:
   export-web:
     runs-on: ubuntu-latest
+    env:
+      GODOT_VERSION: 4.7-stable
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,17 +28,28 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Ensure export directory exists
-        run: mkdir -p bumpy-godot/build/web
+      - name: Download Godot editor
+        run: |
+          curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x "/tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64"
+
+      - name: Install export templates
+        run: |
+          curl -fsSL -o /tmp/godot-templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/\-stable/.stable}"
+          unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
+          mv /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/\-stable/.stable}/"
 
       - name: Export Godot Web build
-        uses: firebelley/godot-export@v7.0.0
-        with:
-          relative_project_path: ./bumpy-godot
-          presets_to_export: Web
-          archive_output: false
-          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_linux.x86_64.zip
-          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_export_templates.tpz
+        run: |
+          mkdir -p bumpy-godot/build/web
+          "/tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64" --headless --path bumpy-godot --export-release Web build/web/index.html
+
+      - name: Verify exported site
+        run: |
+          test -f bumpy-godot/build/web/index.html
+          find bumpy-godot/build/web -maxdepth 2 -type f | sort
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
