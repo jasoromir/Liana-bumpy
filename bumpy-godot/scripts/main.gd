@@ -25,6 +25,7 @@ var world: World
 var moves := 0
 var win_timer := 0.0
 var bees: Array = []          # active Bee nodes for the current level
+var _web_audio_unlocked := false
 
 func _ready() -> void:
 	campaign = Levels.campaign()
@@ -33,6 +34,10 @@ func _ready() -> void:
 # Window controls: Esc quits, F11 toggles fullscreen <-> windowed so the player
 # is never trapped in fullscreen (important on macOS).
 func _unhandled_input(event: InputEvent) -> void:
+	if state == State.START and OS.has_feature("web") and not _web_audio_unlocked:
+		if _is_web_audio_gesture(event):
+			_web_audio_unlocked = true
+			Audio.play_music("intro_music")
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			if not OS.has_feature("web"):
@@ -59,8 +64,9 @@ func _enter_start() -> void:
 	win_screen.visible = false
 	hud.visible = false
 	# Browsers block autoplay until a user gesture, so only desktop starts the
-	# title music automatically. Gameplay music still starts from the first key.
-	if not OS.has_feature("web"):
+	# title music automatically. On web, the first click/key/touch on the title
+	# screen unlocks audio and starts the intro track.
+	if not OS.has_feature("web") or _web_audio_unlocked:
 		Audio.play_music("intro_music")
 	# load level 0 underneath so the world exists, but it won't tick until PLAYING
 	_load_level(0)
@@ -165,3 +171,12 @@ func _update_hud() -> void:
 		banner.text = "LEVEL CLEAR"
 	else:
 		banner.visible = false
+
+func _is_web_audio_gesture(event: InputEvent) -> bool:
+	if event is InputEventKey:
+		return event.pressed and not event.echo
+	if event is InputEventMouseButton:
+		return event.pressed
+	if event is InputEventScreenTouch:
+		return event.pressed
+	return false
