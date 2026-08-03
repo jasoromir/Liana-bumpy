@@ -31,13 +31,15 @@ func _ready() -> void:
 	campaign = Levels.campaign()
 	_enter_start()
 
-# Window controls: Esc quits, F11 toggles fullscreen <-> windowed so the player
-# is never trapped in fullscreen (important on macOS).
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if state == State.START and OS.has_feature("web") and not _web_audio_unlocked:
 		if _is_web_audio_gesture(event):
 			_web_audio_unlocked = true
 			Audio.play_music("intro_music")
+
+# Window controls: Esc quits, F11 toggles fullscreen <-> windowed so the player
+# is never trapped in fullscreen (important on macOS).
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:
 			if not OS.has_feature("web"):
