@@ -1,0 +1,131 @@
+[gd_scene load_steps=6 format=3 uid="uid://bumpymain0001"]
+
+[ext_resource type="Script" uid="uid://brrfsfusby3ww" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://xcp6xcwsc4od" path="res://scripts/world_view.gd" id="2_worldview"]
+[ext_resource type="Script" uid="uid://cd0e0o7e5uewh" path="res://scripts/player.gd" id="3_player"]
+[ext_resource type="Texture2D" uid="uid://byuslcwlwkebv" path="res://assets/title.png" id="4_title"]
+[ext_resource type="Texture2D" uid="uid://che877naq4xcx" path="res://assets/win.png" id="5_win"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="WorldView" type="Node2D" parent="."]
+script = ExtResource("2_worldview")
+
+[node name="Player" type="Node2D" parent="."]
+script = ExtResource("3_player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Info" type="RichTextLabel" parent="HUD"]
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 1520.0
+offset_bottom = 56.0
+theme_override_colors/default_color = Color(1, 0.909804, 0.784314, 1)
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+text = "BUMPY"
+
+[node name="Banner" type="Label" parent="HUD"]
+visible = false
+offset_left = 440.0
+offset_top = 480.0
+offset_right = 1096.0
+offset_bottom = 680.0
+theme_override_colors/font_color = Color(1, 0.478431, 0.564706, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL CLEAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Screens" type="CanvasLayer" parent="."]
+
+[node name="StartScreen" type="Control" parent="Screens"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="BG" type="ColorRect" parent="Screens/StartScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0392157, 0.0392157, 0.227451, 1)
+
+[node name="Image" type="TextureRect" parent="Screens/StartScreen"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("4_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Start" type="Label" parent="Screens/StartScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = 312.0
+offset_right = 640.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(1, 0.909804, 0.784314, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_font_sizes/font_size = 104
+text = "START"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Screens/StartScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = 448.0
+offset_right = 640.0
+offset_bottom = 520.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 36
+text = "press SPACE or ENTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinScreen" type="Control" parent="Screens"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="BG" type="ColorRect" parent="Screens/WinScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0392157, 0.0392157, 0.227451, 1)
+
+[node name="Image" type="TextureRect" parent="Screens/WinScreen"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("5_win")
+expand_mode = 1
+stretch_mode = 5

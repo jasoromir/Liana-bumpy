@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ts
+bumpy-godot/build
+bumpy-godot/.godot
+.claude
+*.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env.local
+landing-assets/photos/*
+landing-assets/audio/*
+!landing-assets/photos/.gitkeep
+!landing-assets/audio/.gitkeep
